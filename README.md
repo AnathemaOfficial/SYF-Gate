@@ -1,183 +1,179 @@
-# SYF Gate
+# SYF-Gate
 
-**Law-layer security primitive for autonomous systems.**
+**Deterministic authorization-boundary primitive for autonomous systems.**
+
+- **Repository**: [AnathemaOfficial/SYF-Gate](https://github.com/AnathemaOfficial/SYF-Gate)
+- **License**: CC-BY-ND-4.0 (`specs/`) · Apache-2.0 (code) — see [LICENSING.md](./LICENSING.md)
 
 ---
 
 ## Public Engine Layer
 
-SYF Gate is part of the **public canonical engine layer** of the CoreXalt
-ecosystem:
+SYF-Gate is part of the **CoreXalt** public engine lineage:
 
 ```text
 SYF-Core -> SYF-Gate -> SYF-Shield -> Anathema-Breaker -> SLIME-Core
 ```
 
-This layer remains open so the law, lineage, and audit surface are inspectable.
-Applied systems built from these engines, including SAFA, SLIME-Enterprise, and
-SLIME-APP, are controlled product editions. Enterprise or government deployments
-are expected to be sealed, signed, SBOM-backed, and distributed separately from
+This layer remains public so the design invariants, lineage, and audit surface
+are inspectable. Applied product editions (such as SLIME-Enterprise and
+enterprise deployments) are packaged, signed, and distributed separately from
 the public engine layer.
 
----
-
-## What SYF Gate Is
-
-SYF Gate separates **cryptographic identity** from **capacity to act**.
-
-It evaluates whether an action is **systemically possible** — not whether it is permitted, authorized, or desirable.
-
-SYF Gate is:
-- A **filter**, not a controller
-- A **barrier**, not a gatekeeper
-- A **law**, not a policy
+Live cryptographic verification surface: [corexalt.com/wmw](https://www.corexalt.com/wmw)
 
 ---
 
-## What SYF Gate Is NOT
+## What SYF-Gate Is
+
+SYF-Gate separates **cryptographic identity** from **capacity to act**.
+
+It evaluates deterministically whether a requested action satisfies structural
+admissibility invariants — independent of who asks, without hidden state or
+external side-channels.
+
+SYF-Gate is:
+- A **deterministic filter**, not a discretionary controller
+- A **fixed boundary**, not an administrative gatekeeper
+- An **explicit invariant specification**, not a mutable runtime policy engine
+
+---
+
+## What SYF-Gate Is NOT
 
 | Misconception | Reality |
 |---------------|---------|
-| Access control system | No. Identity does not grant access. |
-| Permission layer | No. Gate does not "permit" — it determines impossibility. |
-| Smart contract | No. Gate has no state, no storage, no execution logic. |
-| Governance mechanism | No. There is no administrator, no override, no vote. |
-| Oracle consumer | No. Gate queries nothing external. |
+| Access control system | No. Identity alone never grants execution capability. |
+| Discretionary permission layer | No. Gate evaluates fixed structural admissibility, not ad-hoc approvals. |
+| Smart contract | No. Gate has no ledger state, storage, or execution runtime. |
+| Governance mechanism | No. There is no administrator, override, or voting path. |
+| Oracle consumer | No. Gate queries no external data, clocks, or randomness. |
 | AI/ML component | No. Gate does not learn, predict, or optimize. |
-| Policy engine | No. Gate enforces structure, not rules. |
-| Safety system | No. Gate prevents impossible states, not undesirable ones. |
+| Dynamic policy engine | No. Gate enforces fixed structural invariants rather than mutable rules. |
 
 ---
 
 ## Core Principle
 
-> **If an action passes the Gate, it is not approved — it is merely not impossible.**
+> **If an action passes the Gate, it is not endorsed — it merely satisfies the admissibility boundary.**
 >
-> **If an action is blocked, it is not punished — it is structurally disallowed.**
+> **If an action is blocked, it is not penalized — it is structurally inadmissible under the specification.**
 
 ---
 
 ## Position in Lineage
 
-SYF-Gate is an **intermediate primitive**, not a terminal core.
+SYF-Gate is an **intermediate primitive**, not a terminal resolution core.
 
-Canonical chronology of the ecosystem:
+Architectural lineage:
 
-1. **SYF-Core** — upstream thermodynamic theory (`R = (F × E) / K`)
+1. **SYF-Core** — foundational design invariants (thermodynamics-inspired)
 2. **SYF-Gate** — structural admissibility primitive (this repo)
 3. **SYF-Shield** — capacity, progression, and irreversibility primitive
-4. **Anathema-Breaker** — sealed synthesis of Gate and Shield
-5. **SLIME-Core** — canonical execution membrane built from that core
+4. **Anathema-Breaker** — deterministic Rust `no_std` synthesis of Gate and Shield
+5. **SLIME-Core** — actuation-point membrane derived from Anathema-Breaker
 
-### Complementarity with Shield
+### Complementarity with SYF-Shield
 
-- **Gate** determines whether progression **may begin**.
-- **Shield** governs how capacity is **consumed** once engagement has begun.
-- Their sealed synthesis becomes **Anathema-Breaker**.
+- **SYF-Gate** determines whether progression **may begin**.
+- **SYF-Shield** governs how capacity is **consumed** once engagement has begun.
+- Their synthesis becomes **Anathema-Breaker**.
 
-Shield's progression is triggered only by a Gate ALLOW. Gate and Shield are
+Shield progression is triggered only by a Gate `ALLOW`. Gate and Shield are
 complementary primitives, not competing deny layers.
 
 ---
 
 ## Invariants (Summary)
 
-SYF Gate enforces ten non-negotiable invariants:
+SYF-Gate specifies ten non-negotiable design invariants:
 
 | ID | Invariant | Meaning |
 |----|-----------|---------|
-| I-1 | Fail-Closed | Ambiguity = DENY |
-| I-2 | Identity ≠ Capacity | Signature never implies permission |
-| I-3 | Bounded Action | Limits are hard-coded, never configurable |
-| I-4 | Determinism | One input → one verdict, always |
-| I-5 | No Governance | No admin, no override, no multisig |
-| I-6 | No Oracle | No external data, no time, no randomness |
-| I-7 | No Feedback | Gate does not modify SYF/SyFF laws |
+| I-1 | Fail-Closed | Ambiguity resolves to `DENY` |
+| I-2 | Identity ≠ Capacity | Signature never implies capability by itself |
+| I-3 | Bounded Action | Bounds are explicit and fixed per specification version |
+| I-4 | Determinism | Same input always produces the same verdict |
+| I-5 | No Governance | No admin, override, or multisig bypass |
+| I-6 | No Oracle | No external data, wall-clock time, or randomness |
+| I-7 | No Feedback | Gate evaluation does not mutate upstream invariants |
 | I-8 | Finality | Verdicts are immutable |
 | I-9 | No Optimization | Gate maximizes nothing |
-| I-10 | Impossibility First | Prevents impossible states, not failures |
+| I-10 | Impossibility First | Prevents impossible systemic states (not ordinary failures) |
 
-Violation of any single invariant **invalidates the Gate**.
+Violation of any invariant invalidates an implementation against this
+specification.
 
 ---
 
-## Canonical Documents
+## Reference Specification
 
-All authoritative definitions reside in `specs/`:
+Authoritative definitions reside in `specs/`:
 
-```
+```text
 specs/
-├── SYF_GATE.md              # Definition and scope
-├── SYF_GATE_INVARIANTS.md   # The ten invariants
+├── SYF_GATE.md               # Definition and scope
+├── SYF_GATE_INVARIANTS.md    # The ten invariants
 ├── SYF_GATE_STATE_MACHINE.md # Evaluation states and transitions
-├── SYF_GATE_INTERFACE.md    # Input/output contract
-└── SYF_GATE_TEST_VECTORS.md # Validation vectors
+├── SYF_GATE_INTERFACE.md     # Input/output contract
+└── SYF_GATE_TEST_VECTORS.md  # Validation vectors
 ```
 
-These documents constitute the **law layer**.
-They are not guidelines. They are not recommendations.
-They define what SYF Gate **can be** and **can never become**.
+These documents define the reference contract for any conforming implementation.
 
 ---
 
 ## Reference Implementations
 
-The `ref/` directory may contain non-canonical implementation sketches.
+The `ref/` directory contains non-normative reference sketches demonstrating
+that the specification is implementable without violating its invariants.
 
-**These are NOT authoritative.**
-
-They exist solely to demonstrate that the specification is **provably implementable** without violating invariants.
-
-Any deviation between `ref/` and `specs/` invalidates the sketch — **not the law**.
+Any deviation between `ref/` and `specs/` is treated as a defect in the
+reference implementation against the specification.
 
 ---
 
 ## Frequently Misunderstood
 
 ### "So it's like a firewall?"
-No. Firewalls filter by policy. Gate filters by structural impossibility.
+Firewalls filter traffic via mutable administrative policies. SYF-Gate
+evaluates fixed structural admissibility invariants with no runtime override.
 
 ### "Can an admin override it?"
-No. There is no admin. There is no override mechanism. By design.
+No. By design there is no admin role and no override path.
 
-### "What if the rules need to change?"
-Gate rules do not change. If requirements change, a different system is needed.
+### "What if requirements need to change?"
+You do not hot-patch the boundary in place; you specify and deploy a new
+versioned contract.
 
-### "How does it handle edge cases?"
-Ambiguity resolves to DENY. There are no edge cases — only valid inputs and invalid inputs.
+### "How does it handle ambiguous inputs?"
+Fail-closed: ambiguity resolves strictly to `DENY`.
 
 ### "Is this blockchain-specific?"
-No. SYF Gate is chain-agnostic. It operates on abstract inputs, not ledger state.
+No. SYF-Gate is ledger-agnostic and operates on abstract structured inputs.
 
-### "Can AI improve it over time?"
-No. Gate does not learn. Intelligence is not a safety mechanism.
+### "Does AI adapt the gate over time?"
+No. Deterministic evaluation is kept strictly outside probabilistic reasoning.
 
 ---
 
 ## Integration Warning
 
 If your system requires:
-- Human override capability
-- Configurable limits
-- External data feeds
-- Gradual policy updates
-- Optimized outcomes
+- Human runtime overrides
+- Dynamically reconfigurable limits
+- External data feeds or wall-clock logic
+- Adaptive or learned policies
 
-**SYF Gate is not appropriate for your use case.**
+**SYF-Gate is not the right primitive for that layer.**
 
-SYF Gate is designed for systems where **trust must be unnecessary**.
+SYF-Gate is designed for hard deterministic boundaries where implicit trust
+must not be assumed.
 
 ---
 
 ## License
 
-See repository root for licensing terms.
-
----
-
-## Status
-
-**Canonical specification sealed.**
-
-This README is non-canonical and exists for educational purposes only.
-For authoritative definitions, consult `specs/` exclusively.
+Multi-licensed by role: `specs/` is governed by CC-BY-ND-4.0 (verbatim
+specification reference), and implementation code is licensed under Apache
+License 2.0. See [LICENSING.md](./LICENSING.md) and [LICENSE](./LICENSE).
